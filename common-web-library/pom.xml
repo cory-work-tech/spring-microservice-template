@@ -14,7 +14,7 @@
     <packaging>jar</packaging>
     <version>${common-web-library.version}</version>
     <properties>
-        <common-web-library.version>0.0.2-SNAPSHOT</common-web-library.version>
+        <common-web-library.version>0.0.3-SNAPSHOT</common-web-library.version>
     </properties>
 
     <name>common-web-library</name>
@@ -27,6 +27,10 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
 <!--            <version>3.4.12-SNAPSHOT</version>-->
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-aop</artifactId>
         </dependency>
 
         <dependency>

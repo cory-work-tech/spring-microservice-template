@@ -7,7 +7,7 @@
     <parent>
         <groupId>cory.sakti</groupId>
         <artifactId>microservice-template</artifactId>
-        <version>0.0.1-SNAPSHOT</version>
+        <version>0.0.3-SNAPSHOT</version>
     </parent>
 
     <artifactId>api-gateway</artifactId>
@@ -33,17 +33,9 @@
             </exclusions>
         </dependency>
         <dependency>
-            <groupId>org.springframework.kafka</groupId>
-            <artifactId>spring-kafka</artifactId>
-            <!--            <version>3.3.7</version> &lt;!&ndash; Aligned with Spring Boot &ndash;&gt;-->
-        </dependency>
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-actuator</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>io.micrometer</groupId>
-            <artifactId>micrometer-tracing-bridge-brave</artifactId>
+            <groupId>cory.sakti</groupId>
+            <artifactId>common-reactive-library</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
         </dependency>
 
         <dependency>

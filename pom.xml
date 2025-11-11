@@ -10,14 +10,18 @@
     </parent>
     <groupId>cory.sakti</groupId>
     <artifactId>microservice-template</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>0.0.2-SNAPSHOT</version>
+<!--  0.0.1-SNAPSHOT = WEB LIBRARY-->
+<!--  0.0.2-SNAPSHOT = COMMON LIBRARY-->
+<!--  0.0.3-SNAPSHOT = REACTIVE LIBRARY-->
+<!--  0.0.4-SNAPSHOT = BATCH LIBRARY-->
     <packaging>pom</packaging>
     <name>microservice-template</name>
     <description>microservice-template</description>
     <url/>
 
     <modules>
-        <module>common-web-library</module>
+        <module>common-library</module>
     </modules>
 
     <licenses>
