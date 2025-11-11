@@ -10,7 +10,7 @@
     </parent>
     <groupId>cory.sakti</groupId>
     <artifactId>microservice-template</artifactId>
-    <version>0.0.2-SNAPSHOT</version>
+    <version>0.0.3-SNAPSHOT</version>
 <!--  0.0.1-SNAPSHOT = WEB LIBRARY-->
 <!--  0.0.2-SNAPSHOT = COMMON LIBRARY-->
 <!--  0.0.3-SNAPSHOT = REACTIVE LIBRARY-->
@@ -21,7 +21,7 @@
     <url/>
 
     <modules>
-        <module>common-library</module>
+        <module>common-library-reactive</module>
     </modules>
 
     <licenses>
