@@ -1,5 +1,5 @@
 server:
-  port: 9090 # A dedicated port for the logging service
+  port: 9091 # A dedicated port for the logging service
 
 spring:
   application:
@@ -16,8 +16,9 @@ spring:
       # Use the JsonDeserializer to automatically convert the JSON message into our DTO
       value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
       properties:
-        spring.json.trusted.packages: 'cory.sakti.common.dto' # IMPORTANT: Trust our DTO package
-        spring.json.value.default.type: 'cory.sakti.common.dto.LoggingTransactionDTO'
+        spring.json.trusted.packages: '*'
+        spring.json.value.default.type: "cory.sakti.common.dto.LoggingTransactionDTO"
+
 
   # --- Database Configuration ---
   datasource:

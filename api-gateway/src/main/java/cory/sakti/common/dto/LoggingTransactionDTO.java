@@ -1,4 +1,4 @@
-package cory.sakti.dto;
+package cory.sakti.common.dto;
 
 import java.time.Instant;
 import java.util.Map;

@@ -1,8 +1,11 @@
 package cory.sakti.config;
 
-import cory.sakti.dto.LoggingTransactionDTO;
+import cory.sakti.common.dto.LoggingTransactionDTO;
+import io.micrometer.tracing.Span;
+import io.micrometer.tracing.TraceContext;
 import io.micrometer.tracing.Tracer;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cloud.gateway.filter.GatewayFilterChain;
 import org.springframework.cloud.gateway.filter.GlobalFilter;
@@ -15,8 +18,10 @@ import reactor.core.publisher.Mono;
 
 import java.time.Instant;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 
+@Slf4j
 @Component
 @RequiredArgsConstructor
 public class GatewayLoggingFilter implements GlobalFilter, Ordered {
@@ -36,11 +41,14 @@ public class GatewayLoggingFilter implements GlobalFilter, Ordered {
         // Let the chain complete, and then execute the logging logic
         return chain.filter(exchange).then(Mono.fromRunnable(() -> {
             long duration = System.currentTimeMillis() - startTime;
-            String traceId = tracer.currentSpan().context().traceId();
+            String traceId =  Optional.ofNullable(tracer.currentSpan())
+                    .map(Span::context)
+                    .map(TraceContext::traceId)
+                    .orElse(UUID.randomUUID().toString());
 
             // Extract request data
             String requestMethod = exchange.getRequest().getMethod().name();
-            String requestUrl = exchange.getRequest().getURI().getPath(); // This is the FULL URL
+            String requestUrl = exchange.getRequest().getURI().toString(); // This is the FULL URL
             Map<String, String> requestHeaders = exchange.getRequest().getHeaders().toSingleValueMap();
 
             // Extract response data
@@ -66,6 +74,7 @@ public class GatewayLoggingFilter implements GlobalFilter, Ordered {
 
             // Send to Kafka
             kafkaTemplate.send(KAFKA_TOPIC, logData);
+            log.info("Kafka was Send!");
         }));
     }
 

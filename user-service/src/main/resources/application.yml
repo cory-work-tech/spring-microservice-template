@@ -12,7 +12,7 @@ spring:
     driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
-      ddl-auto: update # Automatically creates/updates tables based on your Entities
+      ddl-auto: create # Automatically creates/updates tables based on your Entities
     show-sql: true # Helpful for debugging
     # --- THIS IS THE NEW KAFKA PRODUCER SECTION ---
   kafka:

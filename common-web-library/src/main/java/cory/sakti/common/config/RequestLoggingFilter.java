@@ -66,7 +66,7 @@ public class RequestLoggingFilter extends OncePerRequestFilter {
                 traceId,
                 serviceName,
                 request.getMethod(),
-                request.getRequestURI(),
+                request.getRequestURL().toString(),
                 extractHeaders(request),
                 requestBody,
                 response.getStatus(),
