@@ -20,6 +20,7 @@ public class LoggingTransaction {
     @Id
     private String id;
 
+    private String traceId;
     private String serviceName;
     private String requestMethod;
 

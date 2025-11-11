@@ -5,6 +5,7 @@ import java.util.Map;
 
 public record LoggingTransactionDTO(
         String id,
+        String traceId,
         String serviceName,
         String requestMethod,
         String requestUrl,

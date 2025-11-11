@@ -27,6 +27,7 @@ public class TransactionLoggingConsumer {
 
             // Map fields from DTO to Entity
             logEntity.setId(logDto.id());
+            logEntity.setTraceId(logDto.traceId());
             logEntity.setServiceName(logDto.serviceName());
             logEntity.setRequestMethod(logDto.requestMethod());
             logEntity.setRequestUrl(logDto.requestUrl());

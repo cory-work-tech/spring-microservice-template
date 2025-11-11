@@ -14,7 +14,7 @@
     <packaging>jar</packaging>
     <version>${common-web-library.version}</version>
     <properties>
-        <common-web-library.version>0.0.1-SNAPSHOT</common-web-library.version>
+        <common-web-library.version>0.0.2-SNAPSHOT</common-web-library.version>
     </properties>
 
     <name>common-web-library</name>
@@ -39,6 +39,11 @@
             <groupId>org.springdoc</groupId>
             <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
             <version>${swagger.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>io.micrometer</groupId>
+            <artifactId>micrometer-tracing-bridge-brave</artifactId>
         </dependency>
 
         <!-- Spring Data JPA (for database) -->

@@ -1,10 +1,14 @@
 package cory.sakti.common.config;
 
 import cory.sakti.common.dto.LoggingTransactionDTO;
+import io.micrometer.tracing.Span;
+import io.micrometer.tracing.TraceContext;
+import io.micrometer.tracing.Tracer;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Component;
@@ -16,21 +20,21 @@ import java.io.IOException;
 import java.time.Instant;
 import java.util.Collections;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
 @Component
+@RequiredArgsConstructor
 public class RequestLoggingFilter extends OncePerRequestFilter {
     private final KafkaTemplate<String, LoggingTransactionDTO> kafkaTemplate;
+    private final Tracer tracer;
     private static final String KAFKA_TOPIC = "transaction.logs";
 
     @Value("${spring.application.name}")
     private String serviceName;
 
-    public RequestLoggingFilter(KafkaTemplate<String, LoggingTransactionDTO> kafkaTemplate) {
-        this.kafkaTemplate = kafkaTemplate;
-    }
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
         // Wrappers to cache request and response bodies so we can read them multiple times
@@ -51,9 +55,15 @@ public class RequestLoggingFilter extends OncePerRequestFilter {
         // This is crucial to ensure the client receives the response
         responseWrapper.copyBodyToResponse();
 
+        String traceId =  Optional.ofNullable(tracer.currentSpan())
+                .map(Span::context)
+                .map(TraceContext::traceId)
+                .orElse(UUID.randomUUID().toString()); // Default value
+
         // Create the DTO
         LoggingTransactionDTO logData = new LoggingTransactionDTO(
                 UUID.randomUUID().toString(),
+                traceId,
                 serviceName,
                 request.getMethod(),
                 request.getRequestURI(),
