@@ -1,0 +1,57 @@
+version: '3.8'
+
+# A shared network for all our containers to communicate
+networks:
+  microservice-net:
+    driver: bridge
+
+services:
+  # --- Dependency 1: The PostgreSQL Database ---
+  postgres_db:
+    image: postgres:15-alpine
+    container_name: postgres_db1
+    networks:
+      - microservice-net
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: mypassword
+      POSTGRES_DB: audit_db # Or the name of your database
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # --- Dependency 2: The Eureka Service Registry ---
+  eureka-server:
+    build:
+      context: . # CRITICAL FIX: Use the project root as the build context
+      dockerfile: service-registry/Dockerfile # Point to the module's Dockerfile
+    container_name: eureka-server
+    networks:
+      - microservice-net
+    ports:
+      - "8761:8761"
+
+  # --- The Main Application: The User Service ---
+  user-service:
+    build:
+      context: . # CRITICAL FIX: Use the project root as the build context
+      dockerfile: user-service/Dockerfile # Point to the module's Dockerfile
+    container_name: user-service-app
+    networks:
+      - microservice-net
+    depends_on:
+      - postgres_db    # Ensures the database is ready before starting
+      - eureka-server  # Ensures the registry is ready before starting
+    ports:
+      - "8081:8081"
+    environment:
+      # Pass the addresses of the other containers to the Spring application
+      SPRING_DATASOURCE_URL: "jdbc:postgresql://postgres_db:5432/audit_db"
+      SPRING_DATASOURCE_USERNAME: "postgres"
+      SPRING_DATASOURCE_PASSWORD: "mypassword"
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: "http://eureka-server:8761/eureka"
+
+# Define the named volume to persist database data
+volumes:
+  postgres_data:

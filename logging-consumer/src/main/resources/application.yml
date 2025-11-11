@@ -1,0 +1,31 @@
+server:
+  port: 9090 # A dedicated port for the logging service
+
+spring:
+  application:
+    name: logging-consumer
+
+  # --- Kafka Consumer Configuration ---
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      # A unique group ID for this consumer service
+      group-id: logging-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      # Use the JsonDeserializer to automatically convert the JSON message into our DTO
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: 'cory.sakti.common.dto' # IMPORTANT: Trust our DTO package
+        spring.json.value.default.type: 'cory.sakti.common.dto.LoggingTransactionDTO'
+
+  # --- Database Configuration ---
+  datasource:
+    url: jdbc:postgresql://localhost:5432/audit_db # A separate database for logging is recommended
+    username: postgres
+    password: root
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update # Automatically creates/updates the 'logging_transaction' table
+    show-sql: true

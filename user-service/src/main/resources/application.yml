@@ -1,0 +1,32 @@
+server:
+  port: 8081 # Unique port for this service
+
+spring:
+  application:
+    name: user-service # Service name for Eureka discovery
+  # --- THIS IS THE NEW, REQUIRED SECTION ---
+  datasource:
+    url: jdbc:postgresql://localhost:5432/audit_db # Use the name of your database
+    username: postgres
+    password: root
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update # Automatically creates/updates tables based on your Entities
+    show-sql: true # Helpful for debugging
+    # --- THIS IS THE NEW KAFKA PRODUCER SECTION ---
+  kafka:
+    bootstrap-servers: localhost:9092 # Point to the same Kafka broker
+    producer:
+        # Use a String serializer for the message key
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+        # Use the JsonSerializer to automatically convert your LoggingTransactionDTO into a JSON message
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+
+eureka:
+  instance:
+    prefer-ip-address: true
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
