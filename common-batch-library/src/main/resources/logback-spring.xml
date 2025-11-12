@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <!-- Use springProperty to reliably access the application name from the Spring Environment -->
+    <springProperty scope="context" name="appName" source="spring.application.name" defaultValue="UNNAMED_APP"/>
+
+    <!-- Define the pattern using the 'appName' variable -->
+    <!-- traceId and spanId will have a default empty value ('-') if not present in the MDC -->
+    <property name="CONSOLE_LOG_PATTERN"
+              value="[%d{yyyy-MM-dd HH:mm:ss.SS}] [GMT+7] [%-5level] | [${appName},%X{traceId:-},%X{spanId:-}] [%logger] : %msg%n"/>
+
+    <!-- Include the base Spring Boot configuration -->
+    <include resource="org/springframework/boot/logging/logback/base.xml"/>
+</configuration>

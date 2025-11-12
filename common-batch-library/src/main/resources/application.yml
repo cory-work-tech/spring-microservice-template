@@ -1,0 +1,7 @@
+spring:
+  batch:
+    job:
+      enabled: true # Set to false if you don't want the job to run on startup
+      dead-letter-topic: "failed-transactions" # Configures the topic for the DeadLetterTopicSkipListener
+
+# Custom property for our job

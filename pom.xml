@@ -10,7 +10,7 @@
     </parent>
     <groupId>cory.sakti</groupId>
     <artifactId>microservice-template</artifactId>
-    <version>0.0.3-SNAPSHOT</version>
+    <version>0.0.4-SNAPSHOT</version>
 <!--  0.0.1-SNAPSHOT = WEB LIBRARY-->
 <!--  0.0.2-SNAPSHOT = COMMON LIBRARY-->
 <!--  0.0.3-SNAPSHOT = REACTIVE LIBRARY-->
@@ -21,7 +21,7 @@
     <url/>
 
     <modules>
-        <module>common-library-reactive</module>
+        <module>common-batch-library</module>
     </modules>
 
     <licenses>
@@ -64,6 +64,10 @@
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
             <version>${jackson.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-batch</artifactId>
         </dependency>
 
     </dependencies>
